@@ -1,0 +1,6 @@
+# Copy to application.yaml (not tracked by Git):
+#   cp src/main/resources/application.yaml.example src/main/resources/application.yaml
+
+spring:
+  application:
+    name: ai-assistant-service

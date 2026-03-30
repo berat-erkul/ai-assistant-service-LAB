@@ -1,0 +1,46 @@
+# Copy to bootstrap.yml (not tracked by Git):
+#   cp src/main/resources/bootstrap.yml.example src/main/resources/bootstrap.yml
+# Set KEYCLOAK_CLIENT_SECRET, GEMINI_API_KEY, and admin credentials via env or local file.
+
+spring:
+  profiles:
+    active: default
+  cloud:
+    config:
+      name: ai-assistant-service
+      uri: ${CONFIG_SERVER_URI:http://localhost:8888}
+      fail-fast: true
+      retry:
+        max-attempts: 10
+        max-interval: 2000
+    vault:
+      enabled: false
+      fail-fast: false
+      host: localhost
+      port: 8200
+      scheme: http
+      authentication: APPROLE
+      app-role:
+        role-id: ${VAULT_ROLE_ID:}
+        secret-id: ${VAULT_SECRET_ID:}
+      kv:
+        enabled: true
+        backend: kv
+        default-context: ticketing
+        profile-separator: '/'
+
+keycloak:
+  credentials:
+    secret: ${KEYCLOAK_CLIENT_SECRET:change-me}
+
+master:
+  user:
+    username: ${KEYCLOAK_ADMIN_USER:admin}
+    password: ${KEYCLOAK_ADMIN_PASSWORD:change-me}
+  realm: master
+  client: admin-cli
+
+ai:
+  gemini:
+    api-key: ${GEMINI_API_KEY:change-me}
+    model: gemini-2.0-flash
